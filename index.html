@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wordly - Interactive Dictionary SPA</title>
+    <!-- Bootstrap CSS Framework for styling & responsiveness -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body class="bg-light text-dark">
+
+    <nav class="navbar navbar-expand-lg border-b mb-4 p-3 shadow-sm bg-body-tertiary">
+        <div class="container">
+            <span class="navbar-brand fw-bold fs-3 text-primary">Wordly 📖</span>
+            <button id="theme-toggle-btn" class="btn btn-outline-secondary btn-sm">Toggle Dark Mode</button>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="row g-4">
+            
+            <!-- Left Side: Search Form & Results Display -->
+            <div class="col-md-8">
+                <div class="card p-4 shadow-sm mb-4">
+                    <h2 class="mb-3 fs-4 fw-semibold">Search the Dictionary</h2>
+                    <form id="search-form" class="input-group">
+                        <input type="text" id="search-input" class="form-control form-control-lg" placeholder="Type a word here..." required>
+                        <button type="submit" class="btn btn-primary btn-lg">Search</button>
+                    </form>
+                </div>
+
+                <!-- Error Message Area -->
+                <div id="error-message" class="alert alert-danger d-none" role="alert"></div>
+
+                <!-- Results Area -->
+                <div id="word-result-card" class="card p-4 shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+                        <div>
+                            <h1 id="result-word" class="text-capitalize mb-1">Word</h1>
+                            <p id="result-phonetic" class="text-muted italic mb-0">/phonetic/</p>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button id="audio-btn" class="btn btn-outline-primary d-none">🔊 Pronounce</button>
+                            <button id="save-btn" class="btn btn-success">⭐ Save Word</button>
+                        </div>
+                    </div>
+
+                    <div id="definitions-container">
+                        <!-- Definitions will be injected here dynamically by app.js -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Saved Favorites Sidebar -->
+            <div class="col-md-4">
+                <div class="card p-4 shadow-sm">
+                    <h3 class="fs-5 fw-bold mb-3">Saved Terms</h3>
+                    <ul id="favorites-list" class="list-group list-group-flush">
+                        <!-- Saved words will be injected here dynamically -->
+                        <li class="list-group-item text-muted text-center py-3" id="no-favorites-text">No favorited words yet.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Connect our JavaScript file -->
+    <script src="app.js"></script>
+</body>
+</html>

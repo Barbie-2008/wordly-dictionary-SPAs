@@ -1,0 +1,38 @@
+/* Custom UI Styling for Wordly SPA */
+body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Dark Theme State Override */
+.dark-theme {
+    background-color: #121212 !important;
+    color: #f8f9fa !important;
+}
+
+.dark-theme .card {
+    background-color: #1e1e1e !important;
+    color: #ffffff !important;
+    border-color: #333333 !important;
+}
+
+.dark-theme .list-group-item {
+    background-color: #1e1e1e !important;
+    color: #ffffff !important;
+    border-color: #333333 !important;
+}
+
+/* Initially hide the results card component until populated */
+#word-result-card {
+    display: none;
+}
+
+/* Interactive hover enhancement for sidebar items */
+.favorites-item span {
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.favorites-item span:hover {
+    color: #0d6efd;
+    text-decoration: underline;
+}
