@@ -59,7 +59,7 @@ function displayData(wordData) {
 
     // Handle Audio Elements safely (Iterate to find a valid audio URL if available)
     if (wordData.phonetics && wordData.phonetics.length > 0) {
-        const audioObj = wordData.phonetics.find(p => p.audio && p.audio.trim !== '');
+        const audioObj = wordData.phonetics.find(p => p.audio && p.audio.trim() !== '');
         if (audioObj) {
             audioUrl = audioObj.audio;
             if (audioUrl.startsWith('//')) {
